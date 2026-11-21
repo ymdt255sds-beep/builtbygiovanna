@@ -17,11 +17,8 @@
     .portfolio-shot{display:flex;align-items:center;justify-content:center;padding:24px;background:#d9cbb5;min-width:0}.portfolio-shot img{display:block;width:100%;height:auto;border:1px solid #c7b99f;box-shadow:0 12px 28px #302e2620}.portfolio-feature .project-copy{align-self:center}.portfolio-feature .project-copy>p{font-size:16px}@media(max-width:760px){.portfolio-shot{padding:18px}}
     .about-art img{object-position:center 25%}
     .table-shot img{max-height:540px;width:auto;max-width:100%;object-fit:contain}.portfolio-feature .project-copy>.project-progress{display:inline-block;margin:16px 0 0;padding:6px 10px;background:var(--green);color:var(--cream);font-size:14px}
-    /* Lesson 1B: readable copy and flexible headline in the established palette. */
-    .hero-content{padding-top:64px;padding-bottom:64px;padding-right:48px;min-width:0}.hero h1{font-size:clamp(36px,3.8vw,62px);letter-spacing:-1.6px;overflow-wrap:normal}.hero-description{font-size:16px;line-height:1.8;max-width:520px}.hero-subheading{font-size:19px;color:var(--cream);font-weight:500}.hero-tagline{font-size:14px;line-height:1.8;color:var(--sand);margin:24px 0 0}.hero-actions .btn{font-size:14px;letter-spacing:.3px;text-transform:none;padding:14px 18px}.service-card p,.journal-grid p,.about-copy>p,.split-heading>p,.section-header>p,.contact-copy>p:not(.eyebrow){font-size:16px}.service-card .text-link{font-size:14px;letter-spacing:.3px;text-transform:none}.primary-nav{gap:18px}.primary-nav .nav-contact{letter-spacing:.3px;text-transform:none;font-size:13px}.field input,.field select,.field textarea{font-size:16px}.service-card p{margin-bottom:28px}.hero-actions{margin-top:26px}
-    @media(max-width:1050px){.hero h1{font-size:clamp(34px,4.3vw,46px)}.primary-nav{gap:12px}.primary-nav .nav-contact{padding:12px;font-size:12px}}
-    @media(max-width:760px){.hero-content{padding:52px 24px}.hero h1{font-size:clamp(34px,8vw,56px)}.hero-actions .btn{min-height:48px}.hero-subheading{font-size:18px}.primary-nav .nav-contact{font-size:14px}}
   </style>
+  <link rel="stylesheet" href="hero.css">
   <script src="script.js" defer></script>
   <title>Built by Giovanna | Website Design Studio</title>
 </head>
@@ -40,24 +37,22 @@
     </div>
   </header>
   <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-heading">
+    <section class="hero lesson-hero" id="home" aria-labelledby="hero-heading">
       <div class="hero-content">
         <p class="eyebrow eyebrow-light"><span class="spark" aria-hidden="true">✳</span> CREATIVE WEBSITE DESIGN STUDIO</p>
         <h1 id="hero-heading">Your Vision.<br>Your Website.<br><em>Built Together.</em></h1>
-        <div class="rule"></div>
+        <div class="rule" aria-hidden="true"></div>
         <p class="hero-description hero-subheading">Creative website design for small businesses and independent creatives.</p>
-        <p class="hero-description hero-intro">At Built by Giovanna, I create professional, user-friendly websites that reflect your personality, support your goals, and help your business connect with the people who matter.</p>
-        <p class="hero-description hero-intro">Whether you're starting from scratch or refreshing an existing website, we'll turn your ideas into a digital space you're proud to share.</p>
-        <p class="hero-description hero-intro">No unnecessary complications. No overwhelming process. Just thoughtful design, practical solutions, and genuine collaboration.</p>
         <div class="hero-actions"><a class="btn btn-gold" href="#contact" data-topic="Website design &amp; builds">Let's Build Your Website</a><a class="btn btn-outline-light" href="portfolio.html">View My Work</a></div>
         <p class="hero-tagline">Your vision. Understood. Your ideas. Built.</p>
       </div>
-      <div class="hero-image-wrap">
-        <img class="hero-image" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=1500&auto=format&fit=crop&q=85" alt="Sunlit creative workbench filled with supplies" fetchpriority="high">
-        <div class="hero-photo-overlay"></div>
-        <div class="sticky-note"><span>MAKER'S PHILOSOPHY</span><strong>Made with curiosity.<br>Built with purpose.</strong></div>
-        <div class="image-credit">PHOTO: DEMONSTRATION IMAGE</div>
-      </div>
+      <figure class="hero-image-wrap" aria-labelledby="workspace-caption">
+        <div class="workspace-scene">
+          <img class="hero-image" src="assets/creative-workspace.jpg" alt="" width="1448" height="1086" fetchpriority="high">
+          <img class="laptop-screen" src="assets/built-homepage.jpg" alt="Built by Giovanna’s real homepage displayed on a laptop in a warm creative workspace" width="1280" height="960">
+        </div>
+        <figcaption id="workspace-caption">A creative workspace. A real website.<span>Built by Giovanna · Homepage screenshot</span></figcaption>
+      </figure>
     </section>
     <div class="marquee"><span>IMAGINE IT <i>✳</i> MAKE IT <i>✳</i> LEARN SOMETHING <i>✳</i> DO IT AGAIN <i>✳</i> IMAGINE IT <i>✳</i> MAKE IT</span></div>
     <section id="services" class="services section-pad" aria-labelledby="services-heading"><div class="container"><div class="services-top"><p class="eyebrow eyebrow-light">WEBSITE DESIGN &amp; SUPPORT</p><h2 id="services-heading">Websites Built<br><em>Around Your Needs</em></h2></div><div class="service-grid">
