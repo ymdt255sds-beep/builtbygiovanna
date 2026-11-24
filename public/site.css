@@ -1,0 +1,52 @@
+/* Five-page layout, using the existing forest, cream, and copper palette. */
+.primary-nav,.portfolio-page .primary-nav{gap:1.25rem}
+.primary-nav a,.portfolio-page .primary-nav a{font-size:.875rem;letter-spacing:0;text-transform:none}
+.primary-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;color:var(--brown)}
+.primary-nav .nav-contact[aria-current="page"]{color:var(--cream)}
+.page-intro{background:var(--green);color:var(--cream);padding:5rem 0}
+.page-intro h1,.about h1,.contact h1{font:400 clamp(2.25rem,4.5vw,4rem)/1.2 'Libre Baskerville',Georgia,serif;letter-spacing:-.035em;margin:0}
+.page-intro h1 em,.contact h1 em{font-weight:400;color:var(--sand)}
+.about h1 em{font-weight:400;color:var(--brown)}
+.page-intro>div>p:last-child{max-width:42rem;font-size:1.125rem;line-height:1.8;margin:1.5rem 0 0}
+.reading-width{max-width:58rem}
+.reading-width h2,.build-invitation h2{font:400 clamp(2rem,4vw,3.25rem)/1.3 'Libre Baskerville',Georgia,serif;letter-spacing:-.025em;margin:0 0 1.5rem}
+.reading-width h2 em{color:var(--brown);font-weight:400}
+.reading-width>p:not(.eyebrow){font-size:1.0625rem;line-height:1.9;color:var(--muted);max-width:46rem}
+.brand-philosophy .text-link{margin-top:1rem}
+.build-invitation{background:var(--green);color:var(--cream)}
+.build-invitation h2 em{color:var(--sand);font-weight:400}
+.build-invitation p:not(.eyebrow){font-size:1.0625rem;line-height:1.8;max-width:36rem}
+.build-invitation .btn{margin-top:1rem}
+.btn,.text-link,.footer-link,.field label{font-size:.875rem;line-height:1.6;letter-spacing:.025em}
+.btn{min-height:3rem;white-space:normal;text-align:center;max-width:100%}
+.eyebrow,.journal-num{font-size:.875rem;letter-spacing:.1em}
+.brand-small{font-size:.75rem;letter-spacing:.17em}
+.journal-grid p,.service-action p,.note-bar p,.contact-copy>p:not(.eyebrow){font-size:1rem}
+.form-status,.footer-bottom,.footer-top p{font-size:.875rem}
+.package-card .package-price{white-space:normal}
+.package-card,.journal-grid article,.contact-form-panel,.about-copy,.contact-copy{min-width:0}
+.payment-plan ol{gap:1.5rem}
+.site-footer a{line-height:1.7}
+.site-footer .footer-link{padding:.5rem 0}
+.about-art img{object-position:center 25%}
+@media(max-width:1050px){.primary-nav,.portfolio-page .primary-nav{gap:.875rem}.primary-nav .nav-contact{font-size:.875rem}}
+/* Collapse before the desktop labels become crowded. */
+@media(max-width:900px){
+ html{scroll-padding-top:5.5rem}
+ .header-inner{min-height:5rem}
+ .menu-toggle{display:flex;flex:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid var(--line);background:transparent;padding:10px}
+ .menu-toggle span{height:2px;background:var(--dark);width:100%}
+ .primary-nav,.portfolio-page .primary-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:1rem 1.5rem 1.5rem;box-shadow:0 12px 22px #0002;flex-direction:column;align-items:stretch;gap:.25rem;max-height:calc(100dvh - 5rem);overflow:auto}
+ .primary-nav.open,.portfolio-page .primary-nav.open{display:flex}
+ .primary-nav a,.portfolio-page .primary-nav a{padding:.75rem 0;font-size:1rem}
+ .primary-nav .nav-contact,.portfolio-page .primary-nav .nav-contact{padding:.875rem;margin-top:.5rem;text-align:center;font-size:1rem}
+}
+@media(max-width:760px){
+ .page-intro{padding:3.5rem 0}
+ .payment-plan ol,.payment-plan .payment-halves{grid-template-columns:1fr}
+ .package-price{overflow-wrap:anywhere}
+ .brand-small{font-size:.625rem}
+ .about h1,.contact h1{font-size:clamp(2rem,8vw,3rem)}
+ .build-invitation .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

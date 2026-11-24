@@ -1,21 +1,5 @@
-// Opens an email draft to the verified business address; visitors send it in their email app.
+// Contact form: the existing Web3Forms integration and email fallback.
 const CONTACT_EMAIL = 'giovanna@builtbygiovanna.com';
-
-const toggle = document.querySelector('#menu-toggle');
-const nav = document.querySelector('#primary-nav');
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') !== 'true';
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-  nav.classList.toggle('open', open);
-});
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  toggle.setAttribute('aria-expanded','false');
-  toggle.setAttribute('aria-label','Open navigation menu');
-  nav.classList.remove('open');
-}));
-document.querySelector('#copyright-year').textContent = new Date().getFullYear();
-
 const form = document.querySelector('#contact-form');
 const status = document.querySelector('#form-status');
 const submitButton = document.querySelector('#contact-submit');
@@ -24,7 +8,7 @@ const ready = () => Boolean(accessKey.value.trim());
 const idleMessage = () => ready()
   ? 'Your inquiry will be sent through Web3Forms to Giovanna.'
   : 'This opens your email app with a prepared inquiry. Press Send there to contact Giovanna.';
-submitButton.textContent = ready() ? 'Send my inquiry ↗' : 'Open email draft ↗';
+submitButton.textContent = ready() ? 'Send my inquiry' : 'Open email draft';
 status.textContent = idleMessage();
 let sending = false;
 form.addEventListener('submit', async event => {
@@ -65,23 +49,16 @@ form.addEventListener('submit', async event => {
     clearTimeout(timeout);
     sending = false;
     submitButton.disabled = false;
-    submitButton.textContent = 'Send my inquiry ↗';
+    submitButton.textContent = 'Send my inquiry';
     form.removeAttribute('aria-busy');
   }
 });
 
-// Keep the inquiry topic in step with the service the visitor chose.
-document.querySelectorAll('[data-topic]').forEach(link => link.addEventListener('click', () => {
-  document.querySelector('#topic').value = link.dataset.topic;
-}));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    nav.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Open navigation menu');
-    toggle.focus();
-  }
-});
 form.addEventListener('input', () => {
   if (!sending) status.textContent = idleMessage();
 });
+
+// Service links carry a public topic code into the separate inquiry page.
+const requestedTopic = new URLSearchParams(window.location.search).get('topic');
+const topics = {website: 'Website design & builds', redesign: 'Website Redesign', support: 'Digital assistance'};
+if (Object.hasOwn(topics, requestedTopic)) document.querySelector('#topic').value = topics[requestedTopic];
