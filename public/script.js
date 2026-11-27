@@ -8,7 +8,7 @@ const ready = () => Boolean(accessKey.value.trim());
 const idleMessage = () => ready()
   ? 'Your inquiry will be sent through Web3Forms to Giovanna.'
   : 'This opens your email app with a prepared inquiry. Press Send there to contact Giovanna.';
-submitButton.textContent = ready() ? 'Send my inquiry' : 'Open email draft';
+submitButton.textContent = ready() ? 'Send My Project Inquiry' : 'Open email draft';
 status.textContent = idleMessage();
 let sending = false;
 form.addEventListener('submit', async event => {
@@ -16,9 +16,14 @@ form.addEventListener('submit', async event => {
   if (sending || !form.reportValidity()) return;
   const values = new FormData(form);
   if (values.get('botcheck')) return;
+  const payload = {};
+  for (const name of new Set(values.keys())) {
+    const entries = values.getAll(name).map(String);
+    payload[name] = entries.join('; ');
+  }
   if (!ready()) {
     const subject = `Built by Giovanna inquiry: ${values.get('topic')}`;
-    const body = `Name: ${values.get('name')}\nEmail: ${values.get('email')}\nTopic: ${values.get('topic')}\nTiming: ${values.get('timing') || 'Not specified'}\nBudget: ${values.get('budget') || 'Not specified'}\n\n${values.get('message')}`;
+    const body = Object.entries(payload).filter(([key]) => !['access_key', 'botcheck', 'subject', 'from_name'].includes(key)).map(([key, value]) => `${key}: ${value || 'Not specified'}`).join('\n\n');
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.textContent = 'Your email app should open with the message ready. Please press Send there.';
     return;
@@ -34,12 +39,12 @@ form.addEventListener('submit', async event => {
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify(Object.fromEntries(values)),
+      body: JSON.stringify(payload),
       signal: controller.signal
     });
     const result = await response.json();
     if (!response.ok || result.success !== true) throw new Error('Submission not accepted');
-    status.textContent = 'Thanks! Your inquiry was submitted successfully. I look forward to hearing more about your project.';
+    status.textContent = 'Thanks for sharing your idea! Your inquiry was submitted successfully. I’ll review the details and email you about the next step. Sending an inquiry does not reserve a project slot or commit you to a purchase.';
     form.reset();
   } catch (error) {
     status.textContent = error.name === 'AbortError'
@@ -49,7 +54,7 @@ form.addEventListener('submit', async event => {
     clearTimeout(timeout);
     sending = false;
     submitButton.disabled = false;
-    submitButton.textContent = 'Send my inquiry';
+    submitButton.textContent = 'Send My Project Inquiry';
     form.removeAttribute('aria-busy');
   }
 });
@@ -60,5 +65,5 @@ form.addEventListener('input', () => {
 
 // Service links carry a public topic code into the separate inquiry page.
 const requestedTopic = new URLSearchParams(window.location.search).get('topic');
-const topics = {website: 'Website design & builds', redesign: 'Website Redesign', support: 'Digital assistance'};
+const topics = {website: 'A new website', redesign: 'A redesign of my existing website', support: 'Updates or support'};
 if (Object.hasOwn(topics, requestedTopic)) document.querySelector('#topic').value = topics[requestedTopic];

@@ -50,3 +50,14 @@
  .build-invitation .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Project intake keeps the existing delivery service and brand styling. */
+.contact-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem;align-items:start}
+.field input,.field textarea,.field select{font-size:1rem;min-height:48px}.field label{font-size:1rem}
+.field-hint,.intake-intro,.intake-pricing p{font-size:.9375rem;line-height:1.7;color:var(--muted)}
+.field-hint{margin:.5rem 0 0}.required-note{font-weight:400;font-size:.875rem}
+.intake-intro{margin:0 0 1.5rem}.intake-pricing{border-left:3px solid var(--gold);padding-left:1rem;margin:1.5rem 0}.intake-pricing a{text-decoration:underline}
+.intake-features{border:1px solid var(--line);padding:1rem;margin:1.5rem 0}.intake-features legend{font-size:1rem;font-weight:700;padding:0 .3rem}
+.intake-features label{display:flex;align-items:flex-start;gap:.75rem;padding:.65rem 0;font-size:1rem;line-height:1.5;cursor:pointer}.intake-features input{flex:none;width:20px;height:20px;margin:.15rem 0 0;accent-color:var(--green)}
+#contact-submit{width:100%}
+@media(max-width:900px){.contact-layout{grid-template-columns:1fr;gap:2rem}.contact-decoration{display:none}.contact-form-panel{padding:1.5rem}}
