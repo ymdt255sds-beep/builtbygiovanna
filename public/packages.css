@@ -2,3 +2,5 @@
     .portfolio-shot{display:flex;align-items:center;justify-content:center;padding:24px;background:#d9cbb5;min-width:0}.portfolio-shot img{display:block;width:100%;height:auto;border:1px solid #c7b99f;box-shadow:0 12px 28px #302e2620}.portfolio-feature .project-copy{align-self:center}.portfolio-feature .project-copy>p{font-size:16px}@media(max-width:760px){.portfolio-shot{padding:18px}}
     .about-art img{object-position:center 25%}
     .table-shot img{max-height:540px;width:auto;max-width:100%;object-fit:contain}.portfolio-feature .project-copy>.project-progress{display:inline-block;margin:16px 0 0;padding:6px 10px;background:var(--green);color:var(--cream);font-size:14px}
+
+.support-options{margin-top:24px;max-width:700px}.support-options .package-card{padding:28px}
